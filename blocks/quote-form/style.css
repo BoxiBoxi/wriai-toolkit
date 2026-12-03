@@ -1,0 +1,50 @@
+.wriai-qf { --wqf-radius: var(--wp--custom--radius, 8px); }
+.wriai-qf__hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.wriai-qf__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wriai-qf__field { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.wriai-qf__field label { font-size: 0.8125rem; font-weight: 600; }
+.wriai-qf__field.is-wide,
+.wriai-qf__submit { grid-column: 1 / -1; }
+.wriai-qf.is-full .wriai-qf__field:has(select[name="service"]),
+.wriai-qf.is-full .wriai-qf__field:has(input[name="service"]),
+.wriai-qf.is-full .wriai-qf__field:has(select[name="area"]) { grid-column: 1 / -1; }
+.wriai-qf input,
+.wriai-qf select,
+.wriai-qf textarea {
+	width: 100%; box-sizing: border-box;
+	padding: 12px 14px; font: inherit; font-size: 0.9375rem;
+	border: 1px solid var(--wp--preset--color--line, #ddd);
+	border-radius: var(--wqf-radius);
+	background: var(--wp--preset--color--surface, #f7f7f7);
+	color: inherit;
+}
+.wriai-qf input:focus,
+.wriai-qf select:focus,
+.wriai-qf textarea:focus { outline: 2px solid var(--wp--preset--color--primary, #e8590c); outline-offset: 1px; background: var(--wp--preset--color--base, #fff); }
+.wriai-qf__submit { margin: 4px 0 0; }
+.wriai-qf__submit button { width: 100%; cursor: pointer; border: 0; }
+.wriai-qf__submit button.is-busy { opacity: .6; cursor: progress; }
+.wriai-qf__msg { margin: 10px 0 0; font-size: 0.875rem; min-height: 0; }
+.wriai-qf__msg:empty { display: none; }
+.wriai-qf__msg.is-ok { color: #2b8a3e; font-weight: 600; }
+.wriai-qf__msg.is-error { color: #c92a2a; }
+.wriai-qf__note { font-size: 0.75rem; opacity: .7; text-align: center; margin: 10px 0 0; }
+
+/* Kiểu một hàng (trên nền tối) */
+.wriai-qf.is-inline .wriai-qf__grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
+.wriai-qf.is-inline .wriai-qf__submit { grid-column: auto; margin: 0; }
+.wriai-qf.is-inline label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.has-dark-background-color .wriai-qf input,
+.has-dark-background-color .wriai-qf select,
+.has-dark-background-color .wriai-qf textarea {
+	background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); color: #fff;
+}
+.has-dark-background-color .wriai-qf input::placeholder { color: rgba(255,255,255,.6); }
+.has-dark-background-color .wriai-qf select option { color: #111; }
+.has-dark-background-color .wriai-qf__msg.is-ok { color: #8ce99a; }
+.has-dark-background-color .wriai-qf__msg.is-error { color: #ffa8a8; }
+
+@media (max-width: 600px) {
+	.wriai-qf__grid,
+	.wriai-qf.is-inline .wriai-qf__grid { grid-template-columns: 1fr; }
+}

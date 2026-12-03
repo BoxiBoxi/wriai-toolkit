@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wriai/quote-form",
+	"version": "0.1.0",
+	"title": "Form báo giá",
+	"category": "widgets",
+	"icon": "feedback",
+	"description": "Form nhận yêu cầu báo giá: họ tên, số điện thoại, dịch vụ, khu vực. Yêu cầu được lưu vào mục Khách liên hệ và gửi email.",
+	"keywords": [ "báo giá", "form", "liên hệ", "lead" ],
+	"textdomain": "wriai-toolkit",
+	"attributes": {
+		"variant": { "type": "string", "enum": [ "full", "inline" ], "default": "full" },
+		"buttonText": { "type": "string", "default": "Gửi yêu cầu" },
+		"showService": { "type": "boolean", "default": true },
+		"showArea": { "type": "boolean", "default": true },
+		"showMessage": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./editor.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

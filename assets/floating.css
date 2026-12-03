@@ -1,0 +1,44 @@
+.wriai-fab { position: fixed; right: 18px; bottom: 22px; display: flex; flex-direction: column; gap: 10px; z-index: 9990; }
+.wriai-fab a {
+	width: 52px; height: 52px; border-radius: 50%;
+	display: grid; place-items: center; position: relative;
+	color: #fff; text-decoration: none; font: 800 13px/1 system-ui, sans-serif;
+	box-shadow: 0 6px 18px rgba(0,0,0,.2);
+}
+.wriai-fab a svg { width: 26px; height: 26px; }
+.wriai-fab__zalo { background: #0068ff; }
+.wriai-fab__mess { background: linear-gradient(135deg, #0099ff, #a033ff); }
+.wriai-fab__call { background: #e03131; animation: wriai-ring 1.6s infinite; }
+.wriai-fab a span {
+	position: absolute; right: 62px; white-space: nowrap;
+	background: #fff; color: #1d1d1f; font: 500 13px/1.2 system-ui, sans-serif;
+	padding: 7px 10px; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.12);
+	opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.wriai-fab a:hover span, .wriai-fab a:focus-visible span { opacity: 1; }
+@keyframes wriai-ring {
+	0% { box-shadow: 0 0 0 0 rgba(224,49,49,.5); }
+	70% { box-shadow: 0 0 0 14px rgba(224,49,49,0); }
+	100% { box-shadow: 0 0 0 0 rgba(224,49,49,0); }
+}
+@media (prefers-reduced-motion: reduce) { .wriai-fab__call { animation: none; } }
+
+.wriai-mbar { display: none; }
+@media (max-width: 640px) {
+	.wriai-fab { display: none; }
+	.wriai-mbar {
+		display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+		position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990;
+		background: #fff; border-top: 1px solid var(--wp--preset--color--line, #e4e2dc);
+		box-shadow: 0 -4px 16px rgba(0,0,0,.06);
+		padding-bottom: env(safe-area-inset-bottom);
+	}
+	.wriai-mbar a {
+		display: flex; flex-direction: column; align-items: center; gap: 2px;
+		padding: 8px 0; font: 600 12px/1.2 system-ui, sans-serif;
+		color: var(--wp--preset--color--ink, #1d1d1f); text-decoration: none;
+	}
+	.wriai-mbar a svg { width: 22px; height: 22px; }
+	.wriai-mbar a.is-call { background: var(--wp--preset--color--primary, #e8590c); color: var(--wp--preset--color--primary-ink, #fff); }
+	body { padding-bottom: 62px; }
+}
